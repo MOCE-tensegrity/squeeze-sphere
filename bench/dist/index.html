@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f6f8"><title>柔性输入测试台 · MOCE</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><header><div class="head-inner"><span class="brand"><span class="mark" aria-hidden="true">∿</span> MOCE</span><span class="head-divider"></span><span>柔性输入测试台</span><span id="online" class="badge waiting">正在连接</span></div></header>
+<main>
+<div class="title-row"><div><h1>姿态与测距</h1><p>转动九轴模块，或移动激光窗口前的靶板，观察两路实时响应。</p></div><div class="source-tools"><a href="/play/?input=bench#ball" target="_blank" rel="noopener">USB 揉压互动</a><a href="/play/#ball">蓝牙互动</a></div></div>
+<div class="metrics" aria-label="传输状态">
+<div><span>实际接收频率</span><strong id="hz">—</strong><small> Hz</small></div><div><span>距最近一帧</span><strong id="age">—</strong><small> ms</small></div><div><span>当前帧序号</span><strong id="seq">—</strong></div><div><span>序号缺帧 / I²C 错误</span><strong id="loss">—</strong></div>
+</div>
+<div class="instruments">
+<section class="card attitude"><div class="card-head"><div><span class="eyebrow">IMU</span><h2>姿态解算</h2></div><button id="zero-imu">静置 3 秒回零</button></div>
+<div class="stage"><div class="stage-meta"><span id="orientation">传感器坐标</span><span>三维姿态</span></div><canvas id="pose" aria-label="由实物四元数驱动的三角面姿态和传感器坐标轴"></canvas><div class="stage-foot"><span class="axis x">X</span><span class="axis y">Y</span><span class="axis z">Z</span><span id="pose-state">等待数据</span></div></div>
+<div class="angles"><div><span>横滚 Roll</span><b id="roll">—</b></div><div><span>俯仰 Pitch</span><b id="pitch">—</b></div><div><span>相对航向 Yaw</span><b id="yaw">—</b></div></div>
+<p class="hint">画面使用加速度计与陀螺仪融合。Yaw 随时间可能漂移；磁场三轴可在下方查看。</p></section>
+<section class="card laser"><div class="card-head"><div><span class="eyebrow">ToF</span><h2>激光测距</h2></div><span id="range-ok" class="pill">等待</span></div>
+<div class="range-value"><strong id="mm">—</strong><span>mm</span></div><p class="range-label">窗口到靶面的实时距离</p>
+<div class="chart-shell"><div class="chart-caption"><b>距离趋势</b><span>最近 12 秒 · mm</span></div><canvas id="range-chart" aria-label="最近十二秒激光距离曲线"></canvas></div>
+<div class="range-bottom"><div><span>光轴位移</span><b id="travel">—</b></div><div><span>测距零点</span><b id="range-zero">—</b></div><button id="zero-range">将当前距离设零</button></div>
+<p class="hint">按住时应保留位移；靠近靶面为正。测试绝对距离时，以传感器窗口为直尺起点。</p></section>
+</div>
+<div id="notice" class="notice" role="status">等待实物数据</div>
+<div class="lower">
+<section class="card"><div class="card-head"><h2>倾角对照</h2><span class="pill" id="still">等待</span></div><div class="chart-caption"><span class="legend"><i></i>融合倾角 <i class="gold"></i>加速度倾角</span><span>角度 °</span></div><canvas id="angle-chart" aria-label="融合倾角与重力参考倾角曲线"></canvas><div class="readouts"><span>融合 <b id="tilt">—</b></span><span>加速度 <b id="acc-tilt">—</b></span><span>重力方向残差 <b id="residual">—</b></span></div><p class="hint">回零后显示相对基准的倾斜幅度。停稳后比较两条曲线；绝对角度误差请用已知斜面复核。</p></section>
+<section class="card reference"><div class="card-head"><h2>已知值测试</h2><span class="pill">2 秒采样</span></div><p>用直尺设置靶距，或回零后用倾角仪设置倾斜幅度。保持静止，记录实测中位数与参考值的差。</p><div class="ref-controls"><label>测试项目<select id="kind"><option value="range">激光距离</option><option value="angle">IMU 倾角</option></select></label><label><span id="ref-label">参考值（mm）</span><input id="reference" type="number" min="0" step="any" value="100"></label><button id="sample" class="solid">采集对照点</button></div>
+<div id="result-box"><p class="empty">尚未采集对照点</p></div></section>
+</div>
+<details class="card raw"><summary>九轴原始读数与传输详情</summary><div class="raw-grid"><div><span>加速度 X / Y / Z · g</span><b id="acc">—</b></div><div><span>角速度 X / Y / Z · °/s</span><b id="gyro">—</b></div><div><span>磁场 X / Y / Z · µT</span><b id="mag">—</b></div><div><span>连接端点</span><b id="peer">—</b></div><div><span>启动标识 / 重复乱序 / 格式错误</span><b id="diag">—</b></div><div><span>测距状态码 / 帧内测距年龄</span><b id="rdiag">—</b></div></div></details>
+</main></body></html>
