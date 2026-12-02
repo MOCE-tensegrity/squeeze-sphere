@@ -1,0 +1,8 @@
+{
+  "description": "Idealized six-strut spherical tensegrity. Coordinates are dimensionless. Node indices start at zero. Face plates are additional prototype fixtures.",
+  "nodes": [[-2,0,-1], [2,0,-1], [-2,0,1], [2,0,1], [-1,-2,0], [-1,2,0], [1,-2,0], [1,2,0], [0,-1,-2], [0,-1,2], [0,1,-2], [0,1,2]],
+  "rods": [[0,1], [2,3], [4,5], [6,7], [8,9], [10,11]],
+  "cables": [[0,4], [0,5], [0,8], [0,10], [1,6], [1,7], [1,8], [1,10], [2,4], [2,5], [2,9], [2,11], [3,6], [3,7], [3,9], [3,11], [4,8], [4,9], [5,10], [5,11], [6,8], [6,9], [7,10], [7,11]],
+  "topFace": [3,7,11],
+  "bottomFace": [0,4,8]
+}
